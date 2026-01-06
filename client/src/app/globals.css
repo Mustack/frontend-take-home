@@ -86,6 +86,7 @@
 .radix-themes {
   --default-font-family: 'Untitled Sans', sans-serif;
   --radius-factor: 1;
+  --container-3: 850px;
 
   .rt-TableRoot {
     --table-border-radius: 9px;
