@@ -6,7 +6,6 @@ import {
   Container,
   Tabs,
   TextField,
-  Button,
   Table,
   Avatar,
   Text,
@@ -14,6 +13,7 @@ import {
   DropdownMenu,
   IconButton,
 } from '@radix-ui/themes';
+import { Button } from '../components/Button';
 import {
   MagnifyingGlassIcon,
   PlusIcon,
@@ -211,6 +211,7 @@ export default function Home() {
                   <Table.Row>
                     <Table.Cell colSpan={4}>
                       <Flex justify="end" gap="2">
+                        {/* TODO: make NextPageButton and PreviousPageButton components */}
                         <Button
                           className={`${styles.paginationButton} ${
                             hasPrev ? styles.active : ''
