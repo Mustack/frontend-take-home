@@ -138,13 +138,13 @@ export default function Home() {
                 </Button>
               </Flex>
 
-              <Table.Root>
+              <Table.Root variant="surface" size="1">
                 <Table.Header>
                   <Table.Row>
-                    <Table.ColumnHeaderCell>User</Table.ColumnHeaderCell>
+                    <Table.ColumnHeaderCell pl="3">User</Table.ColumnHeaderCell>
                     <Table.ColumnHeaderCell>Role</Table.ColumnHeaderCell>
                     <Table.ColumnHeaderCell>Joined</Table.ColumnHeaderCell>
-                    <Table.ColumnHeaderCell width="48px"></Table.ColumnHeaderCell>
+                    <Table.ColumnHeaderCell width="36px"></Table.ColumnHeaderCell>
                   </Table.Row>
                 </Table.Header>
 
@@ -153,40 +153,50 @@ export default function Home() {
                   {users.length > 0 ? (
                     users.map((user) => (
                       <Table.Row key={user.id}>
-                        <Table.Cell>
+                        <Table.Cell py="10px" pl="3">
                           <Flex align="center" gap="3">
                             <Avatar
                               src={user.photo}
                               fallback={`${user.first[0]}${user.last[0]}`}
-                              size="2"
+                              size="1"
                               radius="full"
                             />
-                            <Text weight="medium">
+                            <Text size="2">
                               {user.first} {user.last}
                             </Text>
                           </Flex>
                         </Table.Cell>
-                        <Table.Cell>
-                          <Text color="gray">{getRoleName(user.roleId)}</Text>
+                        <Table.Cell py="10px">
+                          <Flex align="center" height="100%">
+                            <Text size="2">{getRoleName(user.roleId)}</Text>
+                          </Flex>
                         </Table.Cell>
-                        <Table.Cell>
-                          <Text color="gray">{formatDate(user.createdAt)}</Text>
+                        <Table.Cell py="10px">
+                          <Flex align="center" height="100%">
+                            <Text size="2">{formatDate(user.createdAt)}</Text>
+                          </Flex>
                         </Table.Cell>
-                        <Table.Cell>
-                          <DropdownMenu.Root>
-                            <DropdownMenu.Trigger>
-                              <IconButton variant="ghost" color="gray">
-                                <DotsHorizontalIcon />
-                              </IconButton>
-                            </DropdownMenu.Trigger>
-                            <DropdownMenu.Content>
-                              <DropdownMenu.Item>Edit user</DropdownMenu.Item>
-                              <DropdownMenu.Separator />
-                              <DropdownMenu.Item color="red">
-                                Delete user
-                              </DropdownMenu.Item>
-                            </DropdownMenu.Content>
-                          </DropdownMenu.Root>
+                        <Table.Cell py="10px" pr="3">
+                          <Flex align="center" height="100%">
+                            <DropdownMenu.Root>
+                              <DropdownMenu.Trigger>
+                                <IconButton
+                                  variant="ghost"
+                                  color="gray"
+                                  size="1"
+                                >
+                                  <DotsHorizontalIcon />
+                                </IconButton>
+                              </DropdownMenu.Trigger>
+                              <DropdownMenu.Content>
+                                <DropdownMenu.Item>Edit user</DropdownMenu.Item>
+                                <DropdownMenu.Separator />
+                                <DropdownMenu.Item color="red">
+                                  Delete user
+                                </DropdownMenu.Item>
+                              </DropdownMenu.Content>
+                            </DropdownMenu.Root>
+                          </Flex>
                         </Table.Cell>
                       </Table.Row>
                     ))
@@ -197,26 +207,29 @@ export default function Home() {
                       </Table.Cell>
                     </Table.Row>
                   )}
+                  <Table.Row>
+                    <Table.Cell colSpan={4}>
+                      <Flex justify="end" gap="2">
+                        <Button
+                          variant="soft"
+                          color="gray"
+                          disabled={!hasPrev}
+                          onClick={() => setPage((p) => p - 1)}
+                        >
+                          Previous
+                        </Button>
+                        <Button
+                          variant="outline"
+                          disabled={!hasNext}
+                          onClick={() => setPage((p) => p + 1)}
+                        >
+                          Next
+                        </Button>
+                      </Flex>
+                    </Table.Cell>
+                  </Table.Row>
                 </Table.Body>
               </Table.Root>
-
-              <Flex justify="end" gap="2" mt="4">
-                <Button
-                  variant="soft"
-                  color="gray"
-                  disabled={!hasPrev}
-                  onClick={() => setPage((p) => p - 1)}
-                >
-                  Previous
-                </Button>
-                <Button
-                  variant="outline"
-                  disabled={!hasNext}
-                  onClick={() => setPage((p) => p + 1)}
-                >
-                  Next
-                </Button>
-              </Flex>
             </Tabs.Content>
 
             <Tabs.Content value="roles">
