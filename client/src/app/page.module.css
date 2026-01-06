@@ -15,10 +15,6 @@
   flex: 1;
 }
 
-.paginationButton {
-  border-radius: 3px;
-}
-
 .paginationButton.active {
   border: 1px solid #d3d4db;
   box-shadow: none;

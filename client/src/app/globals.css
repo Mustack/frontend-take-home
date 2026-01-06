@@ -1,3 +1,43 @@
+/* Custom accent color */
+.radix-themes {
+  --accent-1: #fdfdfe;
+  --accent-2: #f8f8ff;
+  --accent-3: #f0f0ff;
+  --accent-4: #e6e6ff;
+  --accent-5: #d9d9ff;
+  --accent-6: #c4c4f7;
+  --accent-7: #a8a8ed;
+  --accent-8: #8888e0;
+  --accent-9: #6565ec;
+  --accent-10: #5555de;
+  --accent-11: #5151d0;
+  --accent-12: #2a2a6e;
+
+  --accent-a1: #0000ff03;
+  --accent-a2: #0000ff08;
+  --accent-a3: #0000ff10;
+  --accent-a4: #0000ff1a;
+  --accent-a5: #0000ff26;
+  --accent-a6: #0000e03b;
+  --accent-a7: #0000d857;
+  --accent-a8: #0000d077;
+  --accent-a9: #0000ec9a;
+  --accent-a10: #0000deaa;
+  --accent-a11: #0000d0ae;
+  --accent-a12: #00006ed5;
+
+  --accent-surface: #f8f8ffcc;
+  --accent-indicator: #6565ec;
+  --accent-track: #6565ec;
+  --accent-contrast: #fff;
+
+  --radius-factor: 1;
+
+  .rt-TableRoot:where(.rt-r-size-1) {
+    --table-border-radius: 9px !important;
+  }
+}
+
 /* Josh Comeau's CSS Reset */
 /* https://www.joshwcomeau.com/css/custom-css-reset/ */
 /* 1. Use a more-intuitive box-sizing model */

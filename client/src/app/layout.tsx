@@ -16,9 +16,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <Theme accentColor="violet" grayColor="gray" radius="large">
-          {children}
-        </Theme>
+        <Theme>{children}</Theme>
       </body>
     </html>
   );
