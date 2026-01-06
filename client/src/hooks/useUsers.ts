@@ -21,4 +21,3 @@ export function useUsers({ page, search }: UseUsersParams) {
     },
   });
 }
-

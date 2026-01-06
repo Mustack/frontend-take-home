@@ -33,12 +33,12 @@ export function useRoles() {
 
 export function useRolesMap() {
   const { data: roles } = useRoles();
-  
-  const rolesMap = roles?.reduce((acc, role) => {
-    acc[role.id] = role;
-    return acc;
-  }, {} as Record<string, Role>) ?? {};
+
+  const rolesMap =
+    roles?.reduce((acc, role) => {
+      acc[role.id] = role;
+      return acc;
+    }, {} as Record<string, Role>) ?? {};
 
   return rolesMap;
 }
-
