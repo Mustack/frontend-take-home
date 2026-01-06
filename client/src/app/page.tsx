@@ -178,7 +178,7 @@ export default function Home() {
                         </Table.Cell>
                         <Table.Cell py="10px" pr="3">
                           <Flex align="center" height="100%">
-                            <DropdownMenu.Root>
+                            <DropdownMenu.Root dir="rtl">
                               <DropdownMenu.Trigger>
                                 <IconButton
                                   variant="ghost"
@@ -189,10 +189,11 @@ export default function Home() {
                                 </IconButton>
                               </DropdownMenu.Trigger>
                               <DropdownMenu.Content>
-                                <DropdownMenu.Item>Edit user</DropdownMenu.Item>
-                                <DropdownMenu.Separator />
+                                <DropdownMenu.Item>
+                                  <Text size="2">Edit user</Text>
+                                </DropdownMenu.Item>
                                 <DropdownMenu.Item color="red">
-                                  Delete user
+                                  <Text size="2">Delete user</Text>
                                 </DropdownMenu.Item>
                               </DropdownMenu.Content>
                             </DropdownMenu.Root>
