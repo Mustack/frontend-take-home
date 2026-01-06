@@ -33,8 +33,8 @@
 
   --radius-factor: 1;
 
-  .rt-TableRoot:where(.rt-r-size-1) {
-    --table-border-radius: 9px !important;
+  .rt-TableRoot {
+    --table-border-radius: 9px;
   }
 }
 
