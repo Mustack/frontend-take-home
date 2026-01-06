@@ -1,3 +1,12 @@
+/* Untitled Sans Font */
+@font-face {
+  font-family: 'Untitled Sans';
+  src: url('/fonts/untitled-sans-regular-v2.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Custom accent color */
 /* Generated from https://www.radix-ui.com/colors/custom */
 :root,
