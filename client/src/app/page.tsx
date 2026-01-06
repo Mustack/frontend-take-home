@@ -12,8 +12,8 @@ import {
   Flex,
   DropdownMenu,
   IconButton,
-} from '@radix-ui/themes';
-import { Button } from '../components/Button';
+  Button,
+} from '@/theme';
 import {
   MagnifyingGlassIcon,
   PlusIcon,
