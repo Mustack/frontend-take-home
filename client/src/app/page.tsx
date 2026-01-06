@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState } from 'react';
 import {
   Box,
   Container,
@@ -19,10 +19,9 @@ import {
   PlusIcon,
   DotsHorizontalIcon,
 } from '@radix-ui/react-icons';
-import type { User, Role, PagedData } from '../types';
+import { useUsers } from '@/hooks/useUsers';
+import { useRolesMap } from '@/hooks/useRoles';
 import styles from './page.module.css';
-
-const API_BASE = 'http://localhost:3002';
 
 function formatDate(dateString: string): string {
   const date = new Date(dateString);
@@ -35,69 +34,18 @@ function formatDate(dateString: string): string {
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState('users');
-  const [users, setUsers] = useState<User[]>([]);
-  const [roles, setRoles] = useState<Role[]>([]);
-  const [rolesMap, setRolesMap] = useState<Record<string, Role>>({});
   const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [hasNext, setHasNext] = useState(false);
-  const [hasPrev, setHasPrev] = useState(false);
   const [search, setSearch] = useState('');
-  const [loading, setLoading] = useState(true);
 
-  // TODO: move this into a hook and use swr or tanstack query
-  const fetchRoles = useCallback(async () => {
-    try {
-      const map: Record<string, Role> = {};
-      let page = 1;
-      let hasMore = true;
+  const { data: usersData, isLoading: isUsersLoading } = useUsers({
+    page,
+    search,
+  });
+  const rolesMap = useRolesMap();
 
-      while (hasMore) {
-        const res = await fetch(`${API_BASE}/roles?page=${page}`);
-        const data: PagedData<Role> = await res.json();
-        data.data.forEach((role) => {
-          map[role.id] = role;
-        });
-        if (page === 1) {
-          setRoles(data.data);
-        }
-        hasMore = data.next !== null;
-        page++;
-      }
-
-      setRolesMap(map);
-    } catch (error) {
-      // TODO: handle error
-      console.error('Failed to fetch roles:', error);
-    }
-  }, []);
-
-  // TODO: move this into a hook and use swr or tanstack query
-  const fetchUsers = useCallback(async () => {
-    setLoading(true);
-    try {
-      const searchParam = search ? `&search=${encodeURIComponent(search)}` : '';
-      const res = await fetch(`${API_BASE}/users?page=${page}${searchParam}`);
-      const data: PagedData<User> = await res.json();
-      setUsers(data.data);
-      setTotalPages(data.pages);
-      setHasNext(data.next !== null);
-      setHasPrev(data.prev !== null);
-    } catch (error) {
-      // TODO: handle error
-      console.error('Failed to fetch users:', error);
-    } finally {
-      setLoading(false);
-    }
-  }, [page, search]);
-
-  useEffect(() => {
-    fetchRoles();
-  }, [fetchRoles]);
-
-  useEffect(() => {
-    fetchUsers();
-  }, [fetchUsers]);
+  const users = usersData?.data ?? [];
+  const hasNext = usersData?.next !== null;
+  const hasPrev = usersData?.prev !== null;
 
   // TODO: Add debounce to the search input
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -148,9 +96,14 @@ export default function Home() {
                   </Table.Row>
                 </Table.Header>
 
-                {/* TODO: loading and error states */}
                 <Table.Body>
-                  {users.length > 0 ? (
+                  {isUsersLoading ? (
+                    <Table.Row>
+                      <Table.Cell colSpan={4}>
+                        <Text color="gray">Loading...</Text>
+                      </Table.Cell>
+                    </Table.Row>
+                  ) : users.length > 0 ? (
                     users.map((user) => (
                       <Table.Row key={user.id}>
                         <Table.Cell py="10px" pl="3">

@@ -75,6 +75,7 @@
 }
 
 .radix-themes {
+  --default-font-family: 'Untitled Sans', sans-serif;
   --radius-factor: 1;
 
   .rt-TableRoot {
