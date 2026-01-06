@@ -211,15 +211,26 @@ export default function Home() {
                     <Table.Cell colSpan={4}>
                       <Flex justify="end" gap="2">
                         <Button
-                          variant="soft"
+                          className={`${styles.paginationButton} ${
+                            hasPrev ? styles.active : ''
+                          }`}
+                          size="1"
                           color="gray"
+                          variant={hasPrev ? 'outline' : 'soft'}
+                          highContrast={hasPrev}
                           disabled={!hasPrev}
                           onClick={() => setPage((p) => p - 1)}
                         >
                           Previous
                         </Button>
                         <Button
-                          variant="outline"
+                          className={`${styles.paginationButton} ${
+                            hasNext ? styles.active : ''
+                          }`}
+                          size="1"
+                          color="gray"
+                          variant={hasNext ? 'outline' : 'soft'}
+                          highContrast={hasNext}
                           disabled={!hasNext}
                           onClick={() => setPage((p) => p + 1)}
                         >
