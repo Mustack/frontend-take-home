@@ -20,6 +20,7 @@ import {
   DotsHorizontalIcon,
 } from '@radix-ui/react-icons';
 import type { User, Role, PagedData } from '../types';
+import styles from './page.module.css';
 
 const API_BASE = 'http://localhost:3002';
 
@@ -108,24 +109,10 @@ export default function Home() {
     return rolesMap[roleId]?.name || 'Unknown';
   };
 
-  // TODO: move css to css modules
   return (
-    <Box
-      style={{
-        minHeight: '100vh',
-        backgroundColor: 'var(--gray-2)',
-        padding: '40px 0',
-      }}
-    >
+    <Box className={styles.pageWrapper}>
       <Container size="3">
-        <Box
-          style={{
-            backgroundColor: 'white',
-            borderRadius: '12px',
-            padding: '24px',
-            boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
-          }}
-        >
+        <Box className={styles.card}>
           <Tabs.Root value={activeTab} onValueChange={setActiveTab}>
             <Tabs.List>
               <Tabs.Trigger value="users">Users</Tabs.Trigger>
@@ -134,7 +121,7 @@ export default function Home() {
 
             <Tabs.Content value="users">
               <Flex gap="3" mt="5" mb="5" align="center">
-                <Box style={{ flex: 1 }}>
+                <Box className={styles.searchWrapper}>
                   <TextField.Root
                     placeholder="Search by name..."
                     value={search}
