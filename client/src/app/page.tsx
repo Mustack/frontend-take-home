@@ -5,7 +5,6 @@ import {
   Box,
   Container,
   Tabs,
-  TextField,
   Table,
   Avatar,
   Text,
@@ -14,14 +13,11 @@ import {
   IconButton,
   Button,
 } from '@/theme';
-import {
-  MagnifyingGlassIcon,
-  PlusIcon,
-  DotsHorizontalIcon,
-} from '@radix-ui/react-icons';
+import { PlusIcon, DotsHorizontalIcon } from '@radix-ui/react-icons';
 import { useUsers } from '@/hooks/useUsers';
 import { useRolesMap } from '@/hooks/useRoles';
 import { PaginationControls } from '@/components/PaginationControls';
+import { SearchTextBox } from '@/components/SearchTextBox';
 import styles from './page.module.css';
 
 function formatDate(dateString: string): string {
@@ -48,9 +44,8 @@ export default function Home() {
   const hasNext = Boolean(usersData?.next);
   const hasPrev = Boolean(usersData?.prev);
 
-  // TODO: Add debounce to the search input
-  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearch(e.target.value);
+  const handleSearch = (value: string) => {
+    setSearch(value);
     setPage(1);
   };
 
@@ -70,15 +65,7 @@ export default function Home() {
           <Tabs.Content value="users">
             <Flex gap="3" mt="5" mb="5" align="center">
               <Box className={styles.searchWrapper}>
-                <TextField.Root
-                  placeholder="Search by name..."
-                  value={search}
-                  onChange={handleSearch}
-                >
-                  <TextField.Slot>
-                    <MagnifyingGlassIcon height="16" width="16" />
-                  </TextField.Slot>
-                </TextField.Root>
+                <SearchTextBox onSearch={handleSearch} />
               </Box>
               <Button>
                 <PlusIcon />
