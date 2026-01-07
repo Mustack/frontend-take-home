@@ -127,7 +127,7 @@ export function UsersTab() {
                   style={{ textAlign: 'center' }}
                 >
                   <Spinner size="3" />
-                  <Text color="gray" size="2">
+                  <Text color="gray" size="3" weight="medium">
                     Loading users...
                   </Text>
                 </Flex>
@@ -156,7 +156,7 @@ export function UsersTab() {
                     style={{ color: 'var(--red-10)' }}
                     aria-hidden="true"
                   />
-                  <Text color="red" size="2">
+                  <Text color="red" size="3" weight="medium">
                     Failed to load users. Please refresh the page in a few
                     seconds.
                   </Text>
@@ -244,7 +244,7 @@ export function UsersTab() {
                     style={{ color: 'var(--gray-10)' }}
                     aria-hidden="true"
                   />
-                  <Text color="gray" size="2">
+                  <Text color="gray" size="3" weight="medium">
                     No users found
                   </Text>
                 </Flex>
