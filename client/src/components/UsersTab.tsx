@@ -33,7 +33,7 @@ export function UsersTab() {
     page,
     search,
   });
-  const rolesMap = useRolesMap();
+  const { rolesMap, isLoading: isRolesLoading } = useRolesMap();
 
   const users = usersData?.data ?? [];
   const hasNext = Boolean(usersData?.next);
@@ -87,7 +87,7 @@ export function UsersTab() {
         </Table.Header>
 
         <Table.Body>
-          {isUsersLoading ? (
+          {isUsersLoading || isRolesLoading ? (
             <Table.Row>
               <Table.Cell
                 colSpan={4}

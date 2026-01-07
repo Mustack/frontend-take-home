@@ -32,7 +32,7 @@ export function useRoles() {
 }
 
 export function useRolesMap() {
-  const { data: roles } = useRoles();
+  const { data: roles, isLoading } = useRoles();
 
   const rolesMap =
     roles?.reduce((acc, role) => {
@@ -40,5 +40,5 @@ export function useRolesMap() {
       return acc;
     }, {} as Record<string, Role>) ?? {};
 
-  return rolesMap;
+  return { rolesMap, isLoading };
 }
