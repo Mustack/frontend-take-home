@@ -55,7 +55,9 @@ export function EditRoleDialog({
       onOpenChange(false);
     },
     onError: (error: Error) => {
-      setErrorMessage(error.message);
+      setErrorMessage(
+        'Failed to update role. Please try again in a few seconds.'
+      );
     },
   });
 
@@ -90,7 +92,7 @@ export function EditRoleDialog({
         </Dialog.Title>
         <Dialog.Description size="2">
           Update the name for{' '}
-          <strong>{role ? role.name : 'this role'}</strong>.
+          <Text weight="medium">{role ? role.name : 'this role'}</Text>.
         </Dialog.Description>
 
         <form onSubmit={handleSubmit}>
@@ -141,4 +143,3 @@ export function EditRoleDialog({
     </Dialog.Root>
   );
 }
-

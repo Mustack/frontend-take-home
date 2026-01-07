@@ -1,7 +1,7 @@
 'use client';
 
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Dialog, Button, Flex } from '@/theme';
+import { Dialog, Button, Flex, Text } from '@/theme';
 import type { User } from '@/types';
 import { usersQueryKey } from '@/hooks/useUsers';
 
@@ -55,8 +55,8 @@ export function DeleteUserDialog({
           Delete user
         </Dialog.Title>
         <Dialog.Description size="2">
-          Are you sure? The user <strong>{userFullName}</strong> will be
-          permanently deleted.
+          Are you sure? The user <Text weight="medium">{userFullName}</Text>{' '}
+          will be permanently deleted.
         </Dialog.Description>
 
         <Flex gap="3" justify="end" mt="5">
