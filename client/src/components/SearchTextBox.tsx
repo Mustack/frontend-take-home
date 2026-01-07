@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
-import { TextField } from '@/theme';
-import { MagnifyingGlassIcon } from '@radix-ui/react-icons';
+import { TextField, IconButton } from '@/theme';
+import { MagnifyingGlassIcon, Cross2Icon } from '@radix-ui/react-icons';
 
 interface SearchTextBoxProps {
   placeholder?: string;
@@ -30,6 +30,11 @@ export function SearchTextBox({
     setSearchInput(e.target.value);
   };
 
+  const handleClear = () => {
+    setSearchInput('');
+    onSearchRef.current('');
+  };
+
   return (
     <TextField.Root
       placeholder={placeholder}
@@ -39,6 +44,20 @@ export function SearchTextBox({
       <TextField.Slot>
         <MagnifyingGlassIcon height="16" width="16" />
       </TextField.Slot>
+      {searchInput.length > 0 && (
+        <TextField.Slot side="right">
+          <IconButton
+            type="button"
+            variant="ghost"
+            color="gray"
+            size="1"
+            aria-label="Clear search"
+            onClick={handleClear}
+          >
+            <Cross2Icon height="16" width="16" />
+          </IconButton>
+        </TextField.Slot>
+      )}
     </TextField.Root>
   );
 }
