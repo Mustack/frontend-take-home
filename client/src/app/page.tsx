@@ -195,9 +195,11 @@ export default function Home() {
             }
           }}
         >
-          <Dialog.Content maxWidth="400px">
-            <Dialog.Title>Delete user</Dialog.Title>
-            <Dialog.Description>
+          <Dialog.Content maxWidth="488px">
+            <Dialog.Title size="5" weight="medium">
+              Delete user
+            </Dialog.Title>
+            <Dialog.Description size="2">
               Are you sure? The user{' '}
               <strong>
                 {userToDelete
@@ -207,7 +209,7 @@ export default function Home() {
               will be permanently deleted.
             </Dialog.Description>
 
-            <Flex gap="3" justify="end" mt="4">
+            <Flex gap="3" justify="end" mt="5">
               <Button
                 type="button"
                 variant="outline"
@@ -222,6 +224,7 @@ export default function Home() {
               <Button
                 color="red"
                 variant="soft"
+                highContrast
                 onClick={() => {
                   // Deletion not implemented in take-home; close dialog.
                   setIsDeleteDialogOpen(false);
