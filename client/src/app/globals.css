@@ -1,0 +1,180 @@
+/* Untitled Sans Font */
+@font-face {
+  font-family: 'Untitled Sans';
+  src: url('/fonts/untitled-sans-regular-v2.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Untitled Sans';
+  src: url('/fonts/untitled-sans-medium-v2.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Custom accent color */
+/* Generated from https://www.radix-ui.com/colors/custom */
+:root,
+.light,
+.light-theme {
+  --violet-1: #fdfdff;
+  --violet-2: #f7f8ff;
+  --violet-3: #eff1ff;
+  --violet-4: #e3e8ff;
+  --violet-5: #d6ddff;
+  --violet-6: #c7ceff;
+  --violet-7: #b2bbfd;
+  --violet-8: #969ff6;
+  --violet-9: #6565ec;
+  --violet-10: #5a5ad6;
+  --violet-11: #5351cd;
+  --violet-12: #272865;
+
+  --violet-a1: #0000ff02;
+  --violet-a2: #0020ff08;
+  --violet-a3: #0020ff10;
+  --violet-a4: #002eff1c;
+  --violet-a5: #002cff29;
+  --violet-a6: #0020ff38;
+  --violet-a7: #001ef94d;
+  --violet-a8: #0016ea69;
+  --violet-a9: #0000e09a;
+  --violet-a10: #0000c0a5;
+  --violet-a11: #0300b6ae;
+  --violet-a12: #000149d8;
+
+  --violet-contrast: #fff;
+  --violet-surface: #f5f6ffcc;
+  --violet-indicator: #6565ec;
+  --violet-track: #6565ec;
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    :root,
+    .light,
+    .light-theme {
+      --violet-1: oklch(99.4% 0.0027 278.3);
+      --violet-2: oklch(98.1% 0.0099 278.3);
+      --violet-3: oklch(96.1% 0.0188 278.3);
+      --violet-4: oklch(93.5% 0.0378 278.3);
+      --violet-5: oklch(90.4% 0.0564 278.3);
+      --violet-6: oklch(86.4% 0.075 278.3);
+      --violet-7: oklch(80.8% 0.095 278.3);
+      --violet-8: oklch(72.9% 0.1268 278.3);
+      --violet-9: oklch(58.1% 0.1984 278.3);
+      --violet-10: oklch(53.7% 0.1863 278.3);
+      --violet-11: oklch(51% 0.1863 278.3);
+      --violet-12: oklch(31.4% 0.1053 278.3);
+
+      --violet-a1: color(display-p3 0.0196 0.0196 1 / 0.008);
+      --violet-a2: color(display-p3 0.0196 0.1451 0.8784 / 0.032);
+      --violet-a3: color(display-p3 0.0078 0.1294 0.9412 / 0.063);
+      --violet-a4: color(display-p3 0.0039 0.1529 0.9294 / 0.106);
+      --violet-a5: color(display-p3 0.0039 0.1529 0.9255 / 0.157);
+      --violet-a6: color(display-p3 0.0039 0.1137 0.9294 / 0.216);
+      --violet-a7: color(display-p3 0.0039 0.098 0.9098 / 0.295);
+      --violet-a8: color(display-p3 0.0039 0.0706 0.8549 / 0.404);
+      --violet-a9: color(display-p3 0 0 0.8275 / 0.604);
+      --violet-a10: color(display-p3 0 0 0.7098 / 0.648);
+      --violet-a11: color(display-p3 0.0118 0 0.6745 / 0.683);
+      --violet-a12: color(display-p3 0 0.0039 0.2667 / 0.848);
+
+      --violet-contrast: #fff;
+      --violet-surface: color(display-p3 0.9608 0.9647 1 / 0.8);
+      --violet-indicator: oklch(58.1% 0.1984 278.3);
+      --violet-track: oklch(58.1% 0.1984 278.3);
+    }
+  }
+}
+
+.radix-themes {
+  --default-font-family: 'Untitled Sans', sans-serif;
+  --radius-factor: 1;
+  --container-3: 850px;
+
+  .rt-TableRoot {
+    --table-border-radius: 9px;
+  }
+}
+
+/* Josh Comeau's CSS Reset */
+/* https://www.joshwcomeau.com/css/custom-css-reset/ */
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+*:not(dialog) {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  /* 4. Add accessible line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root,
+#__next {
+  isolation: isolate;
+}
