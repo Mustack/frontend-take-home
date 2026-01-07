@@ -223,8 +223,7 @@ export default function Home() {
               </Button>
               <Button
                 color="red"
-                variant="soft"
-                highContrast
+                variant="surface"
                 onClick={() => {
                   // Deletion not implemented in take-home; close dialog.
                   setIsDeleteDialogOpen(false);
