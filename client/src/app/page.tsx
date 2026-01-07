@@ -29,6 +29,9 @@ function formatDate(dateString: string): string {
   });
 }
 
+// Must be kept in sync with the server's page size
+const MAX_PAGE_SIZE = 10;
+
 export default function Home() {
   const [activeTab, setActiveTab] = useState('users');
   const [page, setPage] = useState(1);
@@ -89,7 +92,10 @@ export default function Home() {
               <Table.Body>
                 {isUsersLoading ? (
                   <Table.Row>
-                    <Table.Cell colSpan={4}>
+                    <Table.Cell
+                      colSpan={4}
+                      style={{ height: `${MAX_PAGE_SIZE * 44}px` }}
+                    >
                       <Text color="gray">Loading...</Text>
                     </Table.Cell>
                   </Table.Row>
@@ -142,7 +148,10 @@ export default function Home() {
                   ))
                 ) : (
                   <Table.Row>
-                    <Table.Cell colSpan={4}>
+                    <Table.Cell
+                      colSpan={4}
+                      style={{ height: `${MAX_PAGE_SIZE * 44}px` }}
+                    >
                       <Text color="gray">No users found</Text>
                     </Table.Cell>
                   </Table.Row>
