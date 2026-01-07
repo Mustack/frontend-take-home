@@ -10,6 +10,7 @@ import {
   Flex,
   DropdownMenu,
   IconButton,
+  Spinner,
 } from '@/theme';
 import {
   PlusIcon,
@@ -111,9 +112,24 @@ export function UsersTab() {
             <Table.Row>
               <Table.Cell
                 colSpan={4}
-                style={{ height: `${MAX_PAGE_SIZE * 44}px` }}
+                style={{
+                  height: `${MAX_PAGE_SIZE * 44}px`,
+                  padding: 0,
+                }}
               >
-                <Text color="gray">Loading...</Text>
+                <Flex
+                  direction="column"
+                  align="center"
+                  justify="center"
+                  gap="3"
+                  height="100%"
+                  style={{ textAlign: 'center' }}
+                >
+                  <Spinner size="3" />
+                  <Text color="gray" size="2">
+                    Loading users...
+                  </Text>
+                </Flex>
               </Table.Cell>
             </Table.Row>
           ) : hasTableError ? (
