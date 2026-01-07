@@ -1,15 +1,25 @@
 'use client';
 
+import { useState } from 'react';
 import { Box, DropdownMenu, Flex, IconButton, Table, Text } from '@/theme';
 import { formatDate } from '@/util/date';
 import { useRoles } from '@/hooks/useRoles';
 import { DotsHorizontalIcon } from '@radix-ui/react-icons';
-
-const MAX_ROWS = 10;
+import type { Role } from '@/types';
+import { EditRoleDialog } from '@/components/EditRoleDialog';
 
 export function RolesTab() {
   const { data: roles, isLoading } = useRoles();
+  const [roleToEdit, setRoleToEdit] = useState<Role | null>(null);
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const hasRoles = Boolean(roles && roles.length > 0);
+
+  const handleEditDialogOpenChange = (open: boolean) => {
+    setIsEditDialogOpen(open);
+    if (!open) {
+      setRoleToEdit(null);
+    }
+  };
 
   return (
     <Box py="5">
@@ -31,7 +41,7 @@ export function RolesTab() {
         <Table.Body>
           {isLoading ? (
             <Table.Row>
-              <Table.Cell colSpan={4} style={{ height: `${MAX_ROWS * 44}px` }}>
+              <Table.Cell colSpan={4}>
                 <Text color="gray">Loading...</Text>
               </Table.Cell>
             </Table.Row>
@@ -59,12 +69,22 @@ export function RolesTab() {
                   <Flex align="center" height="100%">
                     <DropdownMenu.Root dir="rtl">
                       <DropdownMenu.Trigger>
-                        <IconButton variant="ghost" color="gray" size="1">
+                        <IconButton
+                          variant="ghost"
+                          color="gray"
+                          size="1"
+                          radius="full"
+                        >
                           <DotsHorizontalIcon />
                         </IconButton>
                       </DropdownMenu.Trigger>
                       <DropdownMenu.Content>
-                        <DropdownMenu.Item>
+                        <DropdownMenu.Item
+                          onSelect={() => {
+                            setRoleToEdit(role);
+                            setIsEditDialogOpen(true);
+                          }}
+                        >
                           <Text size="2">Edit role</Text>
                         </DropdownMenu.Item>
                         <DropdownMenu.Item color="red">
@@ -78,13 +98,18 @@ export function RolesTab() {
             ))
           ) : (
             <Table.Row>
-              <Table.Cell colSpan={4} style={{ height: `${MAX_ROWS * 44}px` }}>
+              <Table.Cell colSpan={4}>
                 <Text color="gray">No roles found</Text>
               </Table.Cell>
             </Table.Row>
           )}
         </Table.Body>
       </Table.Root>
+      <EditRoleDialog
+        open={isEditDialogOpen}
+        role={roleToEdit}
+        onOpenChange={handleEditDialogOpenChange}
+      />
     </Box>
   );
 }

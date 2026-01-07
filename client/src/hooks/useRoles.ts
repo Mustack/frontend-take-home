@@ -3,9 +3,11 @@ import type { Role, PagedData } from '../types';
 
 const API_BASE = 'http://localhost:3002';
 
+export const rolesQueryKey = 'roles';
+
 export function useRoles() {
   return useQuery({
-    queryKey: ['roles'],
+    queryKey: [rolesQueryKey],
     queryFn: async (): Promise<Role[]> => {
       const map: Record<string, Role> = {};
       let page = 1;
