@@ -1,15 +1,30 @@
 'use client';
 
 import { useState } from 'react';
-import { Box, DropdownMenu, Flex, IconButton, Table, Text } from '@/theme';
+import {
+  Box,
+  DropdownMenu,
+  Flex,
+  IconButton,
+  Spinner,
+  Table,
+  Text,
+} from '@/theme';
 import { formatDate } from '@/util/date';
 import { useRoles } from '@/hooks/useRoles';
-import { DotsHorizontalIcon } from '@radix-ui/react-icons';
+import {
+  DotsHorizontalIcon,
+  ExclamationTriangleIcon,
+  FileIcon,
+} from '@radix-ui/react-icons';
 import type { Role } from '@/types';
 import { EditRoleDialog } from '@/components/EditRoleDialog';
 
+const PLACEHOLDER_ROWS = 10;
+const PLACEHOLDER_ROW_HEIGHT = 44;
+
 export function RolesTab() {
-  const { data: roles, isLoading } = useRoles();
+  const { data: roles, isLoading, isError } = useRoles();
   const [roleToEdit, setRoleToEdit] = useState<Role | null>(null);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const hasRoles = Boolean(roles && roles.length > 0);
@@ -41,8 +56,55 @@ export function RolesTab() {
         <Table.Body>
           {isLoading ? (
             <Table.Row>
-              <Table.Cell colSpan={4}>
-                <Text color="gray">Loading...</Text>
+              <Table.Cell
+                colSpan={4}
+                style={{
+                  height: `${PLACEHOLDER_ROWS * PLACEHOLDER_ROW_HEIGHT}px`,
+                  padding: 0,
+                }}
+              >
+                <Flex
+                  direction="column"
+                  align="center"
+                  justify="center"
+                  gap="3"
+                  height="100%"
+                  style={{ textAlign: 'center' }}
+                >
+                  <Spinner size="3" />
+                  <Text color="gray" size="2">
+                    Loading roles...
+                  </Text>
+                </Flex>
+              </Table.Cell>
+            </Table.Row>
+          ) : isError ? (
+            <Table.Row>
+              <Table.Cell
+                colSpan={4}
+                style={{
+                  height: `${PLACEHOLDER_ROWS * PLACEHOLDER_ROW_HEIGHT}px`,
+                  padding: 0,
+                }}
+              >
+                <Flex
+                  direction="column"
+                  align="center"
+                  justify="center"
+                  gap="3"
+                  height="100%"
+                  style={{ textAlign: 'center' }}
+                >
+                  <ExclamationTriangleIcon
+                    width="48"
+                    height="48"
+                    style={{ color: 'var(--red-10)' }}
+                    aria-hidden="true"
+                  />
+                  <Text color="red" size="2">
+                    Failed to load roles. Please try again in a few seconds.
+                  </Text>
+                </Flex>
               </Table.Cell>
             </Table.Row>
           ) : hasRoles && roles ? (
@@ -98,8 +160,31 @@ export function RolesTab() {
             ))
           ) : (
             <Table.Row>
-              <Table.Cell colSpan={4}>
-                <Text color="gray">No roles found</Text>
+              <Table.Cell
+                colSpan={4}
+                style={{
+                  height: `${PLACEHOLDER_ROWS * PLACEHOLDER_ROW_HEIGHT}px`,
+                  padding: 0,
+                }}
+              >
+                <Flex
+                  direction="column"
+                  align="center"
+                  justify="center"
+                  gap="3"
+                  height="100%"
+                  style={{ textAlign: 'center' }}
+                >
+                  <FileIcon
+                    width="48"
+                    height="48"
+                    style={{ color: 'var(--gray-10)' }}
+                    aria-hidden="true"
+                  />
+                  <Text color="gray" size="2">
+                    No roles found
+                  </Text>
+                </Flex>
               </Table.Cell>
             </Table.Row>
           )}
