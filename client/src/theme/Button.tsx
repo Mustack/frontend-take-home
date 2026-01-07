@@ -6,11 +6,16 @@ import styles from './Button.module.css';
 export function Button({ variant, className, ...props }: ButtonProps) {
   // Default variant is "solid" in Radix UI
   const isDefaultVariant = variant === undefined || variant === 'solid';
+  const isOutlineVariant = variant === 'outline';
 
   return (
     <RadixButton
       variant={variant}
-      className={cx(isDefaultVariant && styles.defaultVariant, className)}
+      className={cx(
+        isDefaultVariant && styles.defaultVariant,
+        isOutlineVariant && styles.outlineVariant,
+        className
+      )}
       {...props}
     />
   );

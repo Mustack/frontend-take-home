@@ -2,3 +2,8 @@
   border: 1px solid rgba(0, 17, 238, 0.06);
 }
 
+.outlineVariant {
+  border: 1px solid #d3d4db;
+  box-shadow: none;
+}
+

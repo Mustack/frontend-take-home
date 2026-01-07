@@ -1,5 +1,4 @@
 import { Flex, Button } from '@/theme';
-import styles from './PaginationControls.module.css';
 
 interface PaginationControlsProps {
   hasPrev: boolean;
@@ -17,9 +16,6 @@ export function PaginationControls({
   return (
     <Flex justify="end" gap="2">
       <Button
-        className={`${styles.paginationButton} ${
-          hasPrev ? styles.active : ''
-        }`}
         size="1"
         color="gray"
         variant={hasPrev ? 'outline' : 'soft'}
@@ -30,9 +26,6 @@ export function PaginationControls({
         Previous
       </Button>
       <Button
-        className={`${styles.paginationButton} ${
-          hasNext ? styles.active : ''
-        }`}
         size="1"
         color="gray"
         variant={hasNext ? 'outline' : 'soft'}
@@ -45,4 +38,3 @@ export function PaginationControls({
     </Flex>
   );
 }
-
