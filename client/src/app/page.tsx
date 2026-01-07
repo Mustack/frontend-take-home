@@ -21,15 +21,7 @@ import { PaginationControls } from '@/components/PaginationControls';
 import { SearchTextBox } from '@/components/SearchTextBox';
 import styles from './page.module.css';
 import type { User } from '@/types';
-
-function formatDate(dateString: string): string {
-  const date = new Date(dateString);
-  return date.toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  });
-}
+import { formatDate } from '@/util/date';
 
 // Must be kept in sync with the server's page size
 const MAX_PAGE_SIZE = 10;
