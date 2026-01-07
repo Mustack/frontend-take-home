@@ -1,0 +1,5 @@
+.paginationButton.active {
+  border: 1px solid #d3d4db;
+  box-shadow: none;
+}
+

@@ -21,6 +21,7 @@ import {
 } from '@radix-ui/react-icons';
 import { useUsers } from '@/hooks/useUsers';
 import { useRolesMap } from '@/hooks/useRoles';
+import { PaginationControls } from '@/components/PaginationControls';
 import styles from './page.module.css';
 
 function formatDate(dateString: string): string {
@@ -158,35 +159,12 @@ export default function Home() {
                 )}
                 <Table.Row>
                   <Table.Cell colSpan={4}>
-                    <Flex justify="end" gap="2">
-                      {/* TODO: make NextPageButton and PreviousPageButton components */}
-                      <Button
-                        className={`${styles.paginationButton} ${
-                          hasPrev ? styles.active : ''
-                        }`}
-                        size="1"
-                        color="gray"
-                        variant={hasPrev ? 'outline' : 'soft'}
-                        highContrast={hasPrev}
-                        disabled={!hasPrev}
-                        onClick={() => setPage((p) => p - 1)}
-                      >
-                        Previous
-                      </Button>
-                      <Button
-                        className={`${styles.paginationButton} ${
-                          hasNext ? styles.active : ''
-                        }`}
-                        size="1"
-                        color="gray"
-                        variant={hasNext ? 'outline' : 'soft'}
-                        highContrast={hasNext}
-                        disabled={!hasNext}
-                        onClick={() => setPage((p) => p + 1)}
-                      >
-                        Next
-                      </Button>
-                    </Flex>
+                    <PaginationControls
+                      hasPrev={hasPrev}
+                      hasNext={hasNext}
+                      onPrevious={() => setPage((p) => p - 1)}
+                      onNext={() => setPage((p) => p + 1)}
+                    />
                   </Table.Cell>
                 </Table.Row>
               </Table.Body>
