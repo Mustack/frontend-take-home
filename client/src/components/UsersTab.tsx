@@ -126,7 +126,12 @@ export function UsersTab() {
                   <Flex align="center" height="100%">
                     <DropdownMenu.Root dir="rtl">
                       <DropdownMenu.Trigger>
-                        <IconButton variant="ghost" color="gray" size="1">
+                        <IconButton
+                          variant="ghost"
+                          color="gray"
+                          size="1"
+                          radius="full"
+                        >
                           <DotsHorizontalIcon />
                         </IconButton>
                       </DropdownMenu.Trigger>
