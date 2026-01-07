@@ -1,7 +1,8 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Dialog, Button, Flex, Text } from '@/theme';
+import { Dialog, Button, Flex, Text, Box } from '@/theme';
 import type { User } from '@/types';
 import { usersQueryKey } from '@/hooks/useUsers';
 
@@ -20,6 +21,13 @@ export function DeleteUserDialog({
 }: DeleteUserDialogProps) {
   const queryClient = useQueryClient();
   const userFullName = user ? `${user.first} ${user.last}` : 'this user';
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!open || !user) {
+      setErrorMessage(null);
+    }
+  }, [open, user]);
 
   const deleteMutation = useMutation({
     mutationFn: async (userId: string) => {
@@ -34,7 +42,13 @@ export function DeleteUserDialog({
     onSuccess: () => {
       // Invalidate all user queries to refetch the updated list
       queryClient.invalidateQueries({ queryKey: [usersQueryKey] });
+      setErrorMessage(null);
       onOpenChange(false);
+    },
+    onError: () => {
+      setErrorMessage(
+        'Failed to delete user. Please try again in a few seconds.'
+      );
     },
   });
 
@@ -58,6 +72,14 @@ export function DeleteUserDialog({
           Are you sure? The user <Text weight="medium">{userFullName}</Text>{' '}
           will be permanently deleted.
         </Dialog.Description>
+
+        {errorMessage ? (
+          <Box mt="3">
+            <Text size="2" color="red">
+              {errorMessage}
+            </Text>
+          </Box>
+        ) : null}
 
         <Flex gap="3" justify="end" mt="5">
           <Button
