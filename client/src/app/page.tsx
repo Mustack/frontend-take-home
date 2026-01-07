@@ -45,8 +45,8 @@ export default function Home() {
   const rolesMap = useRolesMap();
 
   const users = usersData?.data ?? [];
-  const hasNext = usersData?.next !== null;
-  const hasPrev = usersData?.prev !== null;
+  const hasNext = Boolean(usersData?.next);
+  const hasPrev = Boolean(usersData?.prev);
 
   // TODO: Add debounce to the search input
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
