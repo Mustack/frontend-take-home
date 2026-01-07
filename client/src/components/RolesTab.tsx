@@ -102,7 +102,8 @@ export function RolesTab() {
                     aria-hidden="true"
                   />
                   <Text color="red" size="2">
-                    Failed to load roles. Please try again in a few seconds.
+                    Failed to load roles. Please refresh the page in a few
+                    seconds.
                   </Text>
                 </Flex>
               </Table.Cell>

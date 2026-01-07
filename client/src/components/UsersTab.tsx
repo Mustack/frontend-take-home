@@ -157,7 +157,8 @@ export function UsersTab() {
                     aria-hidden="true"
                   />
                   <Text color="red" size="2">
-                    Failed to load users. Please try again in a few seconds.
+                    Failed to load users. Please refresh the page in a few
+                    seconds.
                   </Text>
                 </Flex>
               </Table.Cell>
