@@ -210,24 +210,29 @@ export default function Home() {
             <Flex gap="3" justify="end" mt="4">
               <Button
                 type="button"
-                variant="soft"
-                color="gray"
+                variant="outline"
+                highContrast={true}
                 onClick={() => {
                   setIsDeleteDialogOpen(false);
                   setUserToDelete(null);
                 }}
               >
-                Cancel
+                <Text size="2" weight="medium" color="gray">
+                  Cancel
+                </Text>
               </Button>
               <Button
                 color="red"
+                variant="soft"
                 onClick={() => {
                   // Deletion not implemented in take-home; close dialog.
                   setIsDeleteDialogOpen(false);
                   setUserToDelete(null);
                 }}
               >
-                Delete user
+                <Text size="2" weight="medium">
+                  Delete user
+                </Text>
               </Button>
             </Flex>
           </Dialog.Content>
