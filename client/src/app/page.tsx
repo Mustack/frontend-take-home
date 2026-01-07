@@ -12,6 +12,7 @@ import {
   DropdownMenu,
   IconButton,
   Button,
+  Dialog,
 } from '@/theme';
 import { PlusIcon, DotsHorizontalIcon } from '@radix-ui/react-icons';
 import { useUsers } from '@/hooks/useUsers';
@@ -19,6 +20,7 @@ import { useRolesMap } from '@/hooks/useRoles';
 import { PaginationControls } from '@/components/PaginationControls';
 import { SearchTextBox } from '@/components/SearchTextBox';
 import styles from './page.module.css';
+import type { User } from '@/types';
 
 function formatDate(dateString: string): string {
   const date = new Date(dateString);
@@ -36,6 +38,8 @@ export default function Home() {
   const [activeTab, setActiveTab] = useState('users');
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState('');
+  const [userToDelete, setUserToDelete] = useState<User | null>(null);
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
 
   const { data: usersData, isLoading: isUsersLoading } = useUsers({
     page,
@@ -137,7 +141,13 @@ export default function Home() {
                               <DropdownMenu.Item>
                                 <Text size="2">Edit user</Text>
                               </DropdownMenu.Item>
-                              <DropdownMenu.Item color="red">
+                              <DropdownMenu.Item
+                                color="red"
+                                onSelect={() => {
+                                  setUserToDelete(user);
+                                  setIsDeleteDialogOpen(true);
+                                }}
+                              >
                                 <Text size="2">Delete user</Text>
                               </DropdownMenu.Item>
                             </DropdownMenu.Content>
@@ -176,6 +186,52 @@ export default function Home() {
             </Box>
           </Tabs.Content>
         </Tabs.Root>
+        <Dialog.Root
+          open={isDeleteDialogOpen}
+          onOpenChange={(open) => {
+            setIsDeleteDialogOpen(open);
+            if (!open) {
+              setUserToDelete(null);
+            }
+          }}
+        >
+          <Dialog.Content maxWidth="400px">
+            <Dialog.Title>Delete user</Dialog.Title>
+            <Dialog.Description>
+              Are you sure? The user{' '}
+              <strong>
+                {userToDelete
+                  ? `${userToDelete.first} ${userToDelete.last}`
+                  : 'this user'}
+              </strong>{' '}
+              will be permanently deleted.
+            </Dialog.Description>
+
+            <Flex gap="3" justify="end" mt="4">
+              <Button
+                type="button"
+                variant="soft"
+                color="gray"
+                onClick={() => {
+                  setIsDeleteDialogOpen(false);
+                  setUserToDelete(null);
+                }}
+              >
+                Cancel
+              </Button>
+              <Button
+                color="red"
+                onClick={() => {
+                  // Deletion not implemented in take-home; close dialog.
+                  setIsDeleteDialogOpen(false);
+                  setUserToDelete(null);
+                }}
+              >
+                Delete user
+              </Button>
+            </Flex>
+          </Dialog.Content>
+        </Dialog.Root>
       </Box>
     </Container>
   );
