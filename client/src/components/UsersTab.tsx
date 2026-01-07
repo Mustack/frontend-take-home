@@ -29,15 +29,25 @@ export function UsersTab() {
   const [userToDelete, setUserToDelete] = useState<User | null>(null);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
 
-  const { data: usersData, isLoading: isUsersLoading } = useUsers({
+  const {
+    data: usersData,
+    isLoading: isUsersLoading,
+    isError: isUsersError,
+  } = useUsers({
     page,
     search,
   });
-  const { rolesMap, isLoading: isRolesLoading } = useRolesMap();
+  const {
+    rolesMap,
+    isLoading: isRolesLoading,
+    isError: isRolesError,
+  } = useRolesMap();
 
   const users = usersData?.data ?? [];
   const hasNext = Boolean(usersData?.next);
   const hasPrev = Boolean(usersData?.prev);
+  const isTableLoading = isUsersLoading || isRolesLoading;
+  const hasTableError = isUsersError || isRolesError;
 
   const handleSearch = (value: string) => {
     setSearch(value);
@@ -87,13 +97,24 @@ export function UsersTab() {
         </Table.Header>
 
         <Table.Body>
-          {isUsersLoading || isRolesLoading ? (
+          {isTableLoading ? (
             <Table.Row>
               <Table.Cell
                 colSpan={4}
                 style={{ height: `${MAX_PAGE_SIZE * 44}px` }}
               >
                 <Text color="gray">Loading...</Text>
+              </Table.Cell>
+            </Table.Row>
+          ) : hasTableError ? (
+            <Table.Row>
+              <Table.Cell
+                colSpan={4}
+                style={{ height: `${MAX_PAGE_SIZE * 44}px` }}
+              >
+                <Text color="red">
+                  Failed to load users. Please try again in a few seconds.
+                </Text>
               </Table.Cell>
             </Table.Row>
           ) : users.length > 0 ? (
