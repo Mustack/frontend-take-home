@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Dialog, Button, Flex, Text, Box } from '@/theme';
+import { Dialog, Button, Flex, Text, Box, Spinner } from '@/theme';
 import type { User } from '@/types';
 import { usersQueryKey } from '@/hooks/useUsers';
 
@@ -62,6 +62,8 @@ export function DeleteUserDialog({
     }
   };
 
+  const isDeleting = deleteMutation.isPending;
+
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Content maxWidth="488px">
@@ -94,9 +96,30 @@ export function DeleteUserDialog({
             color="red"
             variant="surface"
             onClick={handleConfirm}
-            disabled={deleteMutation.isPending}
+            disabled={isDeleting}
+            style={{ position: 'relative' }}
           >
-            {deleteMutation.isPending ? 'Deleting...' : 'Delete user'}
+            <Text
+              weight="medium"
+              style={{
+                opacity: isDeleting ? 0 : 1,
+                transition: 'opacity 0.2s ease',
+              }}
+            >
+              Delete user
+            </Text>
+            {isDeleting ? (
+              <Flex
+                align="center"
+                justify="center"
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                }}
+              >
+                <Spinner size="1" />
+              </Flex>
+            ) : null}
           </Button>
         </Flex>
       </Dialog.Content>
