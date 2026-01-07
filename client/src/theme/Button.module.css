@@ -3,7 +3,10 @@
 }
 
 .outlineVariant {
-  border: 1px solid #d3d4db;
-  box-shadow: none;
+  /* TODO: Figure out a way to be more specific than
+  .rt-BaseButton:where(.rt-variant-outline):where(.rt-high-contrast)
+  so we can avoid using !important
+  */
+  border: 1px solid #d3d4db !important;
+  box-shadow: none !important;
 }
-
