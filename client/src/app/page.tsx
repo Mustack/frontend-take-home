@@ -95,7 +95,7 @@ export default function Home() {
                   </Table.Row>
                 ) : users.length > 0 ? (
                   users.map((user) => (
-                    <Table.Row key={user.id}>
+                    <Table.Row key={user.id} className={styles.tableRow}>
                       <Table.Cell py="10px" pl="3">
                         <Flex align="center" gap="3">
                           <Avatar
