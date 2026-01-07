@@ -12,7 +12,6 @@ import {
   DropdownMenu,
   IconButton,
   Button,
-  Dialog,
 } from '@/theme';
 import { PlusIcon, DotsHorizontalIcon } from '@radix-ui/react-icons';
 import { useUsers } from '@/hooks/useUsers';
@@ -22,6 +21,7 @@ import { SearchTextBox } from '@/components/SearchTextBox';
 import styles from './page.module.css';
 import type { User } from '@/types';
 import { formatDate } from '@/util/date';
+import { DeleteUserDialog } from '@/components/DeleteUserDialog';
 
 // Must be kept in sync with the server's page size
 const MAX_PAGE_SIZE = 10;
@@ -50,6 +50,13 @@ export default function Home() {
 
   const getRoleName = (roleId: string) => {
     return rolesMap[roleId]?.name || 'Unknown';
+  };
+
+  const handleDialogOpenChange = (open: boolean) => {
+    setIsDeleteDialogOpen(open);
+    if (!open) {
+      setUserToDelete(null);
+    }
   };
 
   return (
@@ -178,55 +185,11 @@ export default function Home() {
             </Box>
           </Tabs.Content>
         </Tabs.Root>
-        <Dialog.Root
+        <DeleteUserDialog
           open={isDeleteDialogOpen}
-          onOpenChange={(open) => {
-            setIsDeleteDialogOpen(open);
-            if (!open) {
-              setUserToDelete(null);
-            }
-          }}
-        >
-          <Dialog.Content maxWidth="488px">
-            <Dialog.Title size="5" weight="medium">
-              Delete user
-            </Dialog.Title>
-            <Dialog.Description size="2">
-              Are you sure? The user{' '}
-              <strong>
-                {userToDelete
-                  ? `${userToDelete.first} ${userToDelete.last}`
-                  : 'this user'}
-              </strong>{' '}
-              will be permanently deleted.
-            </Dialog.Description>
-
-            <Flex gap="3" justify="end" mt="5">
-              <Button
-                type="button"
-                variant="outline"
-                color="gray"
-                onClick={() => {
-                  setIsDeleteDialogOpen(false);
-                  setUserToDelete(null);
-                }}
-              >
-                Cancel
-              </Button>
-              <Button
-                color="red"
-                variant="surface"
-                onClick={() => {
-                  // Deletion not implemented in take-home; close dialog.
-                  setIsDeleteDialogOpen(false);
-                  setUserToDelete(null);
-                }}
-              >
-                Delete user
-              </Button>
-            </Flex>
-          </Dialog.Content>
-        </Dialog.Root>
+          user={userToDelete}
+          onOpenChange={handleDialogOpenChange}
+        />
       </Box>
     </Container>
   );
