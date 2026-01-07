@@ -65,7 +65,10 @@ export default function Home() {
           <Tabs.Content value="users">
             <Flex gap="3" mt="5" mb="5" align="center">
               <Box className={styles.searchWrapper}>
-                <SearchTextBox onSearch={handleSearch} />
+                <SearchTextBox
+                  placeholder="Search by name..."
+                  onSearch={handleSearch}
+                />
               </Box>
               <Button>
                 <PlusIcon />

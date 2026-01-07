@@ -3,14 +3,15 @@ import { TextField, IconButton } from '@/theme';
 import { MagnifyingGlassIcon, Cross2Icon } from '@radix-ui/react-icons';
 
 interface SearchTextBoxProps {
-  placeholder?: string;
+  placeholder: string;
+  /**
+   * Triggered when the search input changes. Invoked after 300 ms of inactivity
+   * thanks to the component's built-in debounce.
+   */
   onSearch: (value: string) => void;
 }
 
-export function SearchTextBox({
-  placeholder = 'Search by name...',
-  onSearch,
-}: SearchTextBoxProps) {
+export function SearchTextBox({ placeholder, onSearch }: SearchTextBoxProps) {
   const [searchInput, setSearchInput] = useState('');
   const onSearchRef = useRef(onSearch);
 
