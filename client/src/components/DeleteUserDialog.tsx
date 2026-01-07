@@ -1,7 +1,11 @@
 'use client';
 
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Dialog, Button, Flex } from '@/theme';
 import type { User } from '@/types';
+import { usersQueryKey } from '@/hooks/useUsers';
+
+const API_BASE = 'http://localhost:3002';
 
 type DeleteUserDialogProps = {
   open: boolean;
@@ -14,15 +18,34 @@ export function DeleteUserDialog({
   user,
   onOpenChange,
 }: DeleteUserDialogProps) {
+  const queryClient = useQueryClient();
   const userFullName = user ? `${user.first} ${user.last}` : 'this user';
+
+  const deleteMutation = useMutation({
+    mutationFn: async (userId: string) => {
+      const res = await fetch(`${API_BASE}/users/${userId}`, {
+        method: 'DELETE',
+      });
+      if (!res.ok) {
+        throw new Error('Failed to delete user');
+      }
+      return res.json();
+    },
+    onSuccess: () => {
+      // Invalidate all user queries to refetch the updated list
+      queryClient.invalidateQueries({ queryKey: [usersQueryKey] });
+      onOpenChange(false);
+    },
+  });
 
   const handleCancel = () => {
     onOpenChange(false);
   };
 
   const handleConfirm = () => {
-    // TODO: Implement user deletion
-    onOpenChange(false);
+    if (user) {
+      deleteMutation.mutate(user.id);
+    }
   };
 
   return (
@@ -45,8 +68,13 @@ export function DeleteUserDialog({
           >
             Cancel
           </Button>
-          <Button color="red" variant="surface" onClick={handleConfirm}>
-            Delete user
+          <Button
+            color="red"
+            variant="surface"
+            onClick={handleConfirm}
+            disabled={deleteMutation.isPending}
+          >
+            {deleteMutation.isPending ? 'Deleting...' : 'Delete user'}
           </Button>
         </Flex>
       </Dialog.Content>
