@@ -73,9 +73,15 @@ export function UsersTab() {
       <Table.Root variant="surface" size="1">
         <Table.Header>
           <Table.Row>
-            <Table.ColumnHeaderCell pl="3">User</Table.ColumnHeaderCell>
-            <Table.ColumnHeaderCell>Role</Table.ColumnHeaderCell>
-            <Table.ColumnHeaderCell>Joined</Table.ColumnHeaderCell>
+            <Table.ColumnHeaderCell pl="3">
+              <Text weight="medium">User</Text>
+            </Table.ColumnHeaderCell>
+            <Table.ColumnHeaderCell>
+              <Text weight="medium">Role</Text>
+            </Table.ColumnHeaderCell>
+            <Table.ColumnHeaderCell>
+              <Text weight="medium">Joined</Text>
+            </Table.ColumnHeaderCell>
             <Table.ColumnHeaderCell width="36px"></Table.ColumnHeaderCell>
           </Table.Row>
         </Table.Header>
