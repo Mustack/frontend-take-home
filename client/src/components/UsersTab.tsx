@@ -16,6 +16,7 @@ import {
   PlusIcon,
   DotsHorizontalIcon,
   ExclamationTriangleIcon,
+  PersonIcon,
 } from '@radix-ui/react-icons';
 import { useUsers } from '@/hooks/useUsers';
 import { useRolesMap } from '@/hooks/useRoles';
@@ -223,9 +224,29 @@ export function UsersTab() {
             <Table.Row>
               <Table.Cell
                 colSpan={4}
-                style={{ height: `${MAX_PAGE_SIZE * 44}px` }}
+                style={{
+                  height: `${MAX_PAGE_SIZE * 44}px`,
+                  padding: 0,
+                }}
               >
-                <Text color="gray">No users found</Text>
+                <Flex
+                  direction="column"
+                  align="center"
+                  justify="center"
+                  gap="3"
+                  height="100%"
+                  style={{ textAlign: 'center' }}
+                >
+                  <PersonIcon
+                    width="48"
+                    height="48"
+                    style={{ color: 'var(--gray-10)' }}
+                    aria-hidden="true"
+                  />
+                  <Text color="gray" size="2">
+                    No users found
+                  </Text>
+                </Flex>
               </Table.Cell>
             </Table.Row>
           )}
