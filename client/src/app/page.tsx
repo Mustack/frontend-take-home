@@ -211,15 +211,13 @@ export default function Home() {
               <Button
                 type="button"
                 variant="outline"
-                highContrast={true}
+                color="gray"
                 onClick={() => {
                   setIsDeleteDialogOpen(false);
                   setUserToDelete(null);
                 }}
               >
-                <Text size="2" weight="medium" color="gray">
-                  Cancel
-                </Text>
+                Cancel
               </Button>
               <Button
                 color="red"
@@ -230,9 +228,7 @@ export default function Home() {
                   setUserToDelete(null);
                 }}
               >
-                <Text size="2" weight="medium">
-                  Delete user
-                </Text>
+                Delete user
               </Button>
             </Flex>
           </Dialog.Content>
