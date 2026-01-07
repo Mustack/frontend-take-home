@@ -52,6 +52,7 @@ export function SearchTextBox({ placeholder, onSearch }: SearchTextBoxProps) {
             variant="ghost"
             color="gray"
             size="1"
+            radius="full"
             aria-label="Clear search"
             onClick={handleClear}
           >
