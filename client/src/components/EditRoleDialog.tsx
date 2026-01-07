@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Box, Button, Dialog, Flex, Text, TextField } from '@/theme';
+import { Box, Button, Dialog, Flex, Spinner, Text, TextField } from '@/theme';
 import type { Role } from '@/types';
 import { rolesQueryKey } from '@/hooks/useRoles';
 
@@ -82,7 +82,6 @@ export function EditRoleDialog({
   };
 
   const isSaving = editRoleMutation.isPending;
-  const confirmLabel = isSaving ? 'Saving...' : 'Save changes';
 
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -134,8 +133,28 @@ export function EditRoleDialog({
             <Button
               type="submit"
               disabled={isSaving || roleName.trim().length === 0}
+              style={{ position: 'relative' }}
             >
-              {confirmLabel}
+              <Text
+                style={{
+                  opacity: isSaving ? 0 : 1,
+                  transition: 'opacity 0.2s ease',
+                }}
+              >
+                Save changes
+              </Text>
+              {isSaving ? (
+                <Flex
+                  align="center"
+                  justify="center"
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                  }}
+                >
+                  <Spinner size="1" />
+                </Flex>
+              ) : null}
             </Button>
           </Flex>
         </form>
