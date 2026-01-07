@@ -11,7 +11,11 @@ import {
   DropdownMenu,
   IconButton,
 } from '@/theme';
-import { PlusIcon, DotsHorizontalIcon } from '@radix-ui/react-icons';
+import {
+  PlusIcon,
+  DotsHorizontalIcon,
+  ExclamationTriangleIcon,
+} from '@radix-ui/react-icons';
 import { useUsers } from '@/hooks/useUsers';
 import { useRolesMap } from '@/hooks/useRoles';
 import { PaginationControls } from '@/components/PaginationControls';
@@ -46,6 +50,12 @@ export function UsersTab() {
   const users = usersData?.data ?? [];
   const hasNext = Boolean(usersData?.next);
   const hasPrev = Boolean(usersData?.prev);
+
+  /**
+   * We consider the role data as critical to the user table, because we need
+   * the role names to render it. It would be confusing if the table rendered
+   * but the role names were in some kind of error state.
+   */
   const isTableLoading = isUsersLoading || isRolesLoading;
   const hasTableError = isUsersError || isRolesError;
 
@@ -110,11 +120,29 @@ export function UsersTab() {
             <Table.Row>
               <Table.Cell
                 colSpan={4}
-                style={{ height: `${MAX_PAGE_SIZE * 44}px` }}
+                style={{
+                  height: `${MAX_PAGE_SIZE * 44}px`,
+                  padding: 0,
+                }}
               >
-                <Text color="red">
-                  Failed to load users. Please try again in a few seconds.
-                </Text>
+                <Flex
+                  direction="column"
+                  align="center"
+                  justify="center"
+                  gap="3"
+                  height="100%"
+                  style={{ textAlign: 'center' }}
+                >
+                  <ExclamationTriangleIcon
+                    width="48"
+                    height="48"
+                    style={{ color: 'var(--red-10)' }}
+                    aria-hidden="true"
+                  />
+                  <Text color="red" size="2">
+                    Failed to load users. Please try again in a few seconds.
+                  </Text>
+                </Flex>
               </Table.Cell>
             </Table.Row>
           ) : users.length > 0 ? (
